@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coisas de Liz — Ateliê</title>
+<meta name="description" content="Coisas de Liz — ateliê de bordado e costura personalizada: fraldinhas e toalhas com nome, malas neon, nécessaires, kits para escola, batizado e aniversário. Castelo/ES.">
+<meta property="og:title" content="Coisas de Liz — Ateliê">
+<meta property="og:description" content="Bordado com carinho: peças personalizadas sob encomenda.">
+<meta property="og:image" content="img/p17.jpg">
+<meta name="theme-color" content="#c8327e">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -87,9 +93,15 @@ nav .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);fle
 .chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#fff}
 .chip span{font-size:13px;opacity:.75;margin-inline-start:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:22px}
-.card{position:relative;border:0;padding:0;border-radius:24px;overflow:hidden;background:var(--card);aspect-ratio:3/4;text-align:start;box-shadow:0 1px 0 var(--line);
- opacity:0;translate:0 34px;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,opacity .6s,translate .6s}
-.card.in{opacity:1;translate:0 0}
+.item{position:relative;opacity:0;translate:0 34px;transition:opacity .6s,translate .6s}
+.item.in{opacity:1;translate:0 0}
+.card{position:relative;width:100%;border:0;padding:0;border-radius:24px;overflow:hidden;background:var(--card);aspect-ratio:3/4;text-align:start;box-shadow:0 1px 0 var(--line);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.wa{position:absolute;top:12px;right:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;background:#1fa855;color:#fff;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 6px 14px -6px #0006;transition:transform .25s}
+.wa:hover{transform:scale(1.06)}
+.wa svg{width:16px;height:16px}
+.item:hover .card{transform:translateY(-8px) rotate(-1deg);box-shadow:0 28px 44px -24px #8a1f5a}
+.item:hover .card img{transform:scale(1.08)}
+.item:hover .card p{max-height:60px}
 .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 28px 44px -24px #8a1f5a}
 .card:hover img{transform:scale(1.08)}
@@ -128,7 +140,16 @@ footer svg{width:64px;height:64px}
 .shade.open .view{transform:none}
 .view .im{height:min(86vh,680px);aspect-ratio:9/16;background:#000;position:relative;touch-action:pan-y}
 .view .im img{width:100%;height:100%;object-fit:contain;display:block}
-.vb{padding:26px;display:flex;flex-direction:column;gap:12px}
+.vb{padding:26px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:min(86vh,680px)}
+.ped{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;background:var(--soft);border-radius:16px;padding:14px}
+.ped label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.ped .full{grid-column:1/-1}
+.ped input,.ped textarea{font:16px Quicksand,sans-serif;font-weight:600;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:42px;width:100%}
+.ped textarea{min-height:60px;resize:vertical}
+.ped b{grid-column:1/-1;font-size:14px}
+details.msg{font-size:13px;color:var(--mute)}details.msg summary{cursor:pointer;font-weight:700}
+details.msg pre{white-space:pre-wrap;font:13px/1.5 Quicksand,sans-serif;background:var(--soft);padding:10px;border-radius:10px;margin:6px 0 0}
+#vw{background:#1fa855;border-color:#1fa855}
 .vb h3{font-size:26px}
 .vb p{margin:0;color:var(--mute)}
 .ctrl{display:flex;gap:10px;align-items:center;margin-top:auto;flex-wrap:wrap}
@@ -149,39 +170,72 @@ footer svg{width:64px;height:64px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="flor" viewBox="-10 -12 20 24">
+    <path d="M0-11C3-7 3-3 0 0-3-3-3-7 0-11ZM0 0C-2-4-7-5-9-2-7 0-4 1 0 0ZM0 0C2-4 7-5 9-2 7 0 4 1 0 0ZM-4 2H4V4H-4ZM0 4C-1 7-3 9-5 10M0 4C1 7 3 9 5 10M0 4V11" fill="#f2b6cf" stroke="#f2b6cf" stroke-width="1"/>
+  </symbol>
     <symbol id="logo" viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="96" fill="#fff"/>
-      <circle cx="100" cy="100" r="96" fill="none" stroke="#c8327e" stroke-width="5"/>
-      <circle cx="100" cy="100" r="86" fill="none" stroke="#f27ab4" stroke-width="2" stroke-dasharray="5 5"/>
-      <g fill="#f6cfe0"><path d="M40 52l3 6 6 2-6 2-3 6-3-6-6-2 6-2z"/><path d="M160 56l3 6 6 2-6 2-3 6-3-6-6-2 6-2z"/><path d="M100 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
-      <!-- menina -->
-      <path d="M50 64c-14 2-18 26-14 44l10-4 22 0 8 4c3-20-2-42-26-44z" fill="#6b3a2a"/>
-      <circle cx="58" cy="80" r="18" fill="#f7cfae"/>
-      <path d="M40 78c2-14 14-20 26-16 6 2 10 8 10 14-10-2-22-6-36 2z" fill="#6b3a2a"/>
-      <circle cx="52" cy="82" r="2" fill="#3b1530"/><circle cx="64" cy="82" r="2" fill="#3b1530"/>
-      <path d="M52 88q6 5 12 0" stroke="#3b1530" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <circle cx="48" cy="88" r="3" fill="#f59ab8"/><circle cx="68" cy="88" r="3" fill="#f59ab8"/>
-      <path d="M46 98h24l10 36H36z" fill="#e5468f"/>
-      <g fill="#fff" opacity=".85"><circle cx="50" cy="112" r="1.6"/><circle cx="60" cy="106" r="1.6"/><circle cx="66" cy="120" r="1.6"/><circle cx="46" cy="126" r="1.6"/><circle cx="58" cy="124" r="1.6"/></g>
-      <path d="M48 134v14M66 134v14" stroke="#f7cfae" stroke-width="5" stroke-linecap="round"/>
-      <path d="M44 150h8M62 150h8" stroke="#c8327e" stroke-width="5" stroke-linecap="round"/>
-      <path d="M70 104l22 10" stroke="#f7cfae" stroke-width="6" stroke-linecap="round"/>
-      <!-- menino -->
-      <circle cx="142" cy="80" r="18" fill="#f7cfae"/>
-      <path d="M124 78c0-14 12-20 22-18 10 2 14 10 14 18-8-6-20-8-36 0z" fill="#6b3a2a"/>
-      <circle cx="136" cy="82" r="2" fill="#3b1530"/><circle cx="148" cy="82" r="2" fill="#3b1530"/>
-      <path d="M136 88q6 5 12 0" stroke="#3b1530" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <circle cx="132" cy="88" r="3" fill="#f59ab8"/><circle cx="152" cy="88" r="3" fill="#f59ab8"/>
-      <rect x="128" y="98" width="28" height="22" rx="6" fill="#8fd0c0"/>
-      <path d="M128 104h28M128 110h28M128 116h28" stroke="#3f8fd0" stroke-width="2"/>
-      <rect x="128" y="118" width="28" height="18" rx="4" fill="#3f8fd0"/>
-      <path d="M134 136v12M150 136v12" stroke="#f7cfae" stroke-width="5" stroke-linecap="round"/>
-      <path d="M130 150h8M146 150h8" stroke="#3f8fd0" stroke-width="5" stroke-linecap="round"/>
-      <path d="M130 104l-22 10" stroke="#f7cfae" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="100" cy="115" r="5" fill="#f7cfae"/>
-      <path d="M100 100c-4-5-11-1-7 4l7 6 7-6c4-5-3-9-7-4z" fill="#e5468f"/>
-      <text x="100" y="176" textLength="136" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="28" fill="#c8327e">Coisas de Liz</text>
-    </symbol>
+<circle cx="100" cy="100" r="97" fill="#c8327e"/>
+<circle cx="100" cy="100" r="91" fill="#fff"/>
+<circle cx="100" cy="100" r="86" fill="none" stroke="#f27ab4" stroke-width="1.4" stroke-dasharray="4 4"/>
+<g opacity=".8">
+  <use href="#flor" x="34" y="34" width="14" height="17"/>
+  <use href="#flor" x="93" y="18" width="14" height="17"/>
+  <use href="#flor" x="152" y="34" width="14" height="17"/>
+  <use href="#flor" x="18" y="88" width="12" height="15"/>
+  <use href="#flor" x="170" y="88" width="12" height="15"/>
+  <use href="#flor" x="93" y="122" width="13" height="16"/>
+  <use href="#flor" x="38" y="132" width="11" height="13"/>
+  <use href="#flor" x="152" y="132" width="11" height="13"/>
+</g>
+
+<!-- menina -->
+<g stroke="#4a2418" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M44 66C40 44 54 34 68 36 84 38 92 50 88 72 87 86 84 98 80 104L74 92 58 92 50 104C46 96 45 80 44 66Z" fill="#5a2d1e"/>
+  <path d="M34 101L40 96 58 92" fill="none" stroke="#f5c9a3" stroke-width="5"/>
+  <path d="M27 99l5-2M28 103l5 0M30 107l4-2M31 95l3 2" stroke="#e8b48f" stroke-width="1.6"/>
+  <circle cx="32" cy="100" r="4" fill="#f5c9a3"/>
+  <path d="M80 94L98 102" fill="none" stroke="#f5c9a3" stroke-width="5"/>
+  <path d="M57 90H79L90 124H46Z" fill="#e8478f"/>
+  <path d="M46 124Q49 129 52 124Q55 129 58 124Q61 129 64 124Q67 129 70 124Q73 129 76 124Q79 129 82 124Q85 129 88 124L90 124 46 124" fill="#c9ecd5"/>
+  <path d="M60 90Q68 97 76 90Z" fill="#fff"/>
+  <path d="M60 127V140" fill="none" stroke="#f5c9a3" stroke-width="4.5"/>
+  <path d="M74 127L82 136" fill="none" stroke="#f5c9a3" stroke-width="4.5"/>
+  <path d="M55 141Q60 138 64 141Q62 145 56 144Z" fill="#e8478f"/>
+  <path d="M80 135Q85 133 88 137Q86 141 81 139Z" fill="#e8478f"/>
+  <circle cx="67" cy="64" r="20" fill="#fbd9bc"/>
+  <path d="M47 62C48 46 60 40 72 42 82 44 88 52 87 62 76 60 66 52 62 46 58 54 52 60 47 62Z" fill="#5a2d1e"/>
+</g>
+
+<g fill="#fff"><circle cx="62" cy="100" r="1.7"/><circle cx="72" cy="104" r="1.7"/><circle cx="56" cy="112" r="1.7"/><circle cx="66" cy="114" r="1.7"/><circle cx="78" cy="114" r="1.7"/><circle cx="51" cy="120" r="1.7"/><circle cx="72" cy="120" r="1.7"/><circle cx="84" cy="120" r="1.7"/></g>
+<ellipse cx="61" cy="66" rx="1.8" ry="2.4" fill="#2b120c"/><ellipse cx="73" cy="66" rx="1.8" ry="2.4" fill="#2b120c"/>
+<path d="M58 72Q67 81 76 72" fill="none" stroke="#2b120c" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="55" cy="72" r="3" fill="#f59ab8" opacity=".8"/><circle cx="79" cy="72" r="3" fill="#f59ab8" opacity=".8"/>
+
+<!-- menino -->
+<g stroke="#2d3a4a" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M120 94L102 102" fill="none" stroke="#f5c9a3" stroke-width="5"/>
+  <path d="M146 92L166 98" fill="none" stroke="#f5c9a3" stroke-width="5"/>
+  <path d="M120 88H148L152 100 146 104 146 110H122L122 104 116 100Z" fill="#bfe6dc"/>
+  <path d="M120 94H148M119 99H150M122 105H146" stroke="#3f8fd0" stroke-width="2.2"/>
+  <path d="M121 109H147L149 126H136L134 116 132 126H119Z" fill="#3f7fc8"/>
+  <path d="M127 126V139M141 126V139" fill="none" stroke="#f5c9a3" stroke-width="4.5"/>
+  <path d="M121 140Q126 137 130 140Q129 144 122 143Z" fill="#7a4a2a"/>
+  <path d="M138 140Q143 137 147 140Q146 144 139 143Z" fill="#7a4a2a"/>
+  <circle cx="168" cy="98" r="4" fill="#f5c9a3"/>
+  <circle cx="114" cy="66" r="3.5" fill="#fbd9bc"/><circle cx="154" cy="66" r="3.5" fill="#fbd9bc"/>
+  <circle cx="134" cy="64" r="20" fill="#fbd9bc"/>
+  <path d="M114 60C114 46 124 40 136 41 148 42 155 50 154 60 148 54 140 52 132 54 126 52 119 55 114 60Z" fill="#5a2d1e"/>
+</g>
+<path d="M170 94l4-3M171 98l5 0M170 102l4 2" stroke="#e8b48f" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse cx="128" cy="66" rx="1.8" ry="2.4" fill="#2b120c"/><ellipse cx="140" cy="66" rx="1.8" ry="2.4" fill="#2b120c"/>
+<path d="M125 72Q134 81 143 72" fill="none" stroke="#2b120c" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="122" cy="72" r="3" fill="#f59ab8" opacity=".7"/><circle cx="146" cy="72" r="3" fill="#f59ab8" opacity=".7"/>
+<circle cx="100" cy="102" r="4.5" fill="#f5c9a3" stroke="#e8b48f" stroke-width="1"/>
+
+<text x="100" y="161" text-anchor="middle" textLength="118" lengthAdjust="spacingAndGlyphs" font-family="Dancing Script, cursive" font-weight="700" font-size="25" fill="#c8327e">Coisas de Liz</text>
+<text x="100" y="174" text-anchor="middle" textLength="62" lengthAdjust="spacingAndGlyphs" font-family="Quicksand, Arial, sans-serif" font-weight="700" font-size="7.5" fill="#c8327e">(28) 99976-0116</text>
+<text x="100" y="183" text-anchor="middle" textLength="46" lengthAdjust="spacingAndGlyphs" font-family="Quicksand, Arial, sans-serif" font-weight="700" font-size="6.5" fill="#c8327e">@_coisasdeliz</text>
+</symbol>
   </defs>
 </svg>
 
@@ -256,8 +310,16 @@ footer svg{width:64px;height:64px}
       <span class="script" id="vc"></span>
       <h3 id="vt"></h3>
       <p id="vd"></p>
+      <div class="ped" id="ped">
+        <b>Personalize o pedido (opcional)</b>
+        <label>Nome para bordar<input id="on" autocomplete="off" placeholder="ex.: Alice"></label>
+        <label>Qtd.<input id="oq" type="number" min="1" value="1" inputmode="numeric"></label>
+        <label class="full">Para quando<input id="od" placeholder="ex.: 15/12 ou chá de bebê"></label>
+        <label class="full">Cores, tema ou observações<textarea id="oo" placeholder="ex.: tons de azul, tema safári"></textarea></label>
+      </div>
+      <details class="msg"><summary>Ver a mensagem que será enviada</summary><pre id="vm"></pre></details>
       <div class="ctrl">
-        <a class="btn" id="vw" target="_blank" rel="noopener">Quero uma assim</a>
+        <a class="btn" id="vw" target="_blank" rel="noopener">Pedir esta peça no WhatsApp</a>
         <span style="margin-inline-start:auto"></span>
         <button class="rd" id="vp" aria-label="Anterior">←</button>
         <button class="rd" id="vn" aria-label="Próxima">→</button>
@@ -287,7 +349,15 @@ const S=[
  {i:'h09',n:'Nécessaires'},{i:'h08',n:'Aniversários'},{i:'h10',n:'Batizado'},{i:'h01',n:'Dia dos Pais'}
 ];
 const $=s=>document.querySelector(s);
-const wa=t=>'https://wa.me/5528999760116?text='+encodeURIComponent('Olá, Coisas de Liz! Vi no site e gostaria de encomendar: '+t);
+const SITE='https://jose-regazzi.github.io/Coisas_de_Liz/';
+const code=x=>'CL-'+x.i.slice(1);
+const msg=(x,o)=>{o=o||{};const L=['Olá, Coisas de Liz! Vi esta peça no site e quero encomendar:','','*'+x.n+'*','Código: '+code(x)];
+  if(x.c)L.push('Categoria: '+x.c);if(x.d)L.push(x.d);
+  const e=[];if(o.n)e.push('Nome para bordar: '+o.n);if(o.q&&o.q!=='1')e.push('Quantidade: '+o.q);if(o.d)e.push('Para quando: '+o.d);if(o.o)e.push('Observações: '+o.o);
+  if(e.length)L.push('','*Personalização*',...e);
+  L.push('','Ver a peça: '+SITE+'#'+x.i);return L.join('\n')};
+const wa=(x,o)=>'https://wa.me/5528999760116?text='+encodeURIComponent(msg(x,o));
+const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6Z"/></svg>';
 
 /* faixa */
 const words=['fraldinhas bordadas','malas neon','nécessaires','kit escola','batizado','lembrancinhas','toalhas com nome','brindes para empresas'];
@@ -302,23 +372,26 @@ $('#chips').innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-press
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 const grid=$('#grid');
 const render=()=>{view=P.filter(p=>cat==='Tudo'||p.c===cat);
-  grid.innerHTML=view.map((p,j)=>`<button class="card" data-j="${j}" style="view-transition-name:${p.i};transition-delay:${(j%4)*70}ms"><img src="img/${p.i}.jpg" alt="${p.n}" loading="lazy"><span class="tg">${p.c}</span><span class="cap"><h3>${p.n}</h3><p>${p.d}</p></span></button>`).join('');
-  grid.querySelectorAll('.card').forEach(c=>io.observe(c))};
-const vt=fn=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(()=>{fn();grid.querySelectorAll('.card').forEach(c=>{c.classList.add('in');c.style.transitionDelay='0ms'})}):fn();
+  grid.innerHTML=view.map((p,j)=>`<div class="item" style="view-transition-name:${p.i};transition-delay:${(j%4)*70}ms"><button class="card" data-j="${j}"><img src="img/${p.i}.jpg" alt="${p.n}" loading="lazy"><span class="tg">${p.c}</span><span class="cap"><h3>${p.n}</h3><p>${p.d}</p></span></button><a class="wa" href="${wa(p)}" target="_blank" rel="noopener" aria-label="Pedir ${p.n} no WhatsApp">${ico}Pedir</a></div>`).join('');
+  grid.querySelectorAll('.item').forEach(c=>io.observe(c))};
+const vt=fn=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(()=>{fn();grid.querySelectorAll('.item').forEach(c=>{c.classList.add('in');c.style.transitionDelay='0ms'})}):fn();
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));vt(render)});
 render();
 
 /* visualizador */
 const shade=$('#shade');let list=[],cur=0,mode='p',timer,last;
+const opts=()=>({n:$('#on').value.trim(),q:$('#oq').value.trim(),d:$('#od').value.trim(),o:$('#oo').value.trim()});
+const upd=()=>{const x=list[cur];if(!x)return;const o=opts();$('#vw').href=wa(x,o);$('#vm').textContent=msg(x,o)};
+['on','oq','od','oo'].forEach(id=>$('#'+id).addEventListener('input',()=>{clearTimeout(timer);$('#bar').querySelectorAll('i.now').forEach(i=>i.className='');upd()}));
 const show=d=>{const x=list[cur];const img=$('#vi');
   img.animate([{opacity:0,transform:`translateX(${(d||0)*30}px) scale(.98)`},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
   img.src='img/'+x.i+'.jpg';img.alt=x.n;$('#vt').textContent=x.n;$('#vc').textContent=mode==='s'?'destaque':x.c;
-  $('#vd').textContent=x.d||'Toque nas setas para ver os outros destaques do ateliê.';$('#vw').href=wa(x.n);
+  $('#vd').textContent=x.d||'Toque nas setas para ver os outros destaques do ateliê.';upd();try{history.replaceState(null,'','#'+x.i)}catch(_){}
   const bar=$('#bar');clearTimeout(timer);
   if(mode==='s'){bar.innerHTML=list.map((_,k)=>`<i class="${k<cur?'done':k===cur?'now':''}"><b></b></i>`).join('');
     if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setTimeout(()=>{cur<list.length-1?go(1):close()},4500)}else bar.innerHTML=''};
 const open=(l,j,m)=>{last=document.activeElement;list=l;cur=j;mode=m;show(0);shade.classList.add('open');shade.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('#vx').focus()};
-const close=()=>{clearTimeout(timer);shade.classList.remove('open');shade.setAttribute('aria-hidden','true');document.body.style.overflow='';last&&last.focus()};
+const close=()=>{clearTimeout(timer);try{history.replaceState(null,'',location.pathname+location.search)}catch(_){};shade.classList.remove('open');shade.setAttribute('aria-hidden','true');document.body.style.overflow='';last&&last.focus()};
 const go=d=>{cur=(cur+d+list.length)%list.length;show(d)};
 grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(view,+b.dataset.j,'p')});
 $('#stories').addEventListener('click',e=>{const b=e.target.closest('.st');if(b)open(S,+b.dataset.k,'s')});
@@ -328,6 +401,10 @@ document.addEventListener('keydown',e=>{if(!shade.classList.contains('open'))ret
 let sx=null;const im=$('#vim');
 im.addEventListener('pointerdown',e=>{sx=e.clientX});
 im.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)go(dx<0?1:-1);else go(e.offsetX>im.clientWidth/2?1:-1)});
+
+/* link direto para a peça: ...#p17 */
+const deep=()=>{const h=location.hash.slice(1);let k=P.findIndex(p=>p.i===h);if(k>=0){open(P,k,'p');return}k=S.findIndex(p=>p.i===h);if(k>=0)open(S,k,'s')};
+deep();addEventListener('hashchange',()=>{if(!shade.classList.contains('open'))deep()});
 
 /* menu ativo */
 const links=[...document.querySelectorAll('.links a')];
